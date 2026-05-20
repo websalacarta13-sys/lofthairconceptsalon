@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loft Concept Salon | Peluquería de Lujo en Barranco, Lima</title>
+    <meta name="description" content="Loft Concept Salon - La mejor peluquería de Barranco, Lima. Cortes, coloración, tratamientos capilares y más. Av. San Martín 540.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'loft-blue': '#0a1628',
+                        'loft-blue-light': '#1a2a4a',
+                        'loft-accent': '#3b82f6',
+                        'loft-gold': '#fbbf24',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo azul oscuro con puntos brillantes */
+        body {
+            background-color: #0a1628;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Efecto de puntos brillantes */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(59, 130, 246, 0.8), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(147, 197, 253, 0.6), transparent),
+                radial-gradient(1.5px 1.5px at 90px 40px, rgba(96, 165, 250, 0.7), transparent),
+                radial-gradient(2px 2px at 160px 120px, rgba(59, 130, 246, 0.5), transparent),
+                radial-gradient(1px 1px at 230px 80px, rgba(147, 197, 253, 0.8), transparent),
+                radial-gradient(2px 2px at 300px 150px, rgba(59, 130, 246, 0.6), transparent),
+                radial-gradient(1.5px 1.5px at 350px 50px, rgba(96, 165, 250, 0.7), transparent),
+                radial-gradient(2px 2px at 450px 200px, rgba(147, 197, 253, 0.5), transparent),
+                radial-gradient(1px 1px at 500px 100px, rgba(59, 130, 246, 0.8), transparent),
+                radial-gradient(2px 2px at 600px 250px, rgba(96, 165, 250, 0.6), transparent),
+                radial-gradient(1.5px 1.5px at 700px 180px, rgba(147, 197, 253, 0.7), transparent),
+                radial-gradient(2px 2px at 800px 300px, rgba(59, 130, 246, 0.5), transparent),
+                radial-gradient(1px 1px at 900px 120px, rgba(96, 165, 250, 0.8), transparent),
+                radial-gradient(2px 2px at 1000px 220px, rgba(147, 197, 253, 0.6), transparent);
+            background-size: 1000px 400px;
+            animation: twinkle 8s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Animación de brillo adicional */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #60a5fa;
+            border-radius: 50%;
+            animation: sparkle 3s linear infinite;
+            box-shadow: 0 0 10px #3b82f6, 0 0 20px #60a5fa;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+
+        /* Estilos de tarjetas McDonald's style */
+        .mcd-card {
+            background: linear-gradient(135deg, #1a2a4a 0%, #0f1f3a 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .mcd-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        /* Botón estilo McDonald's */
+        .mcd-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mcd-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.6);
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+        }
+
+        .mcd-btn-secondary {
+            background: transparent;
+            border: 2px solid #3b82f6;
+            color: white;
+        }
+
+        .mcd-btn-secondary:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Hero section */
+        .hero-section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0f1f3a 100%);
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, #0a1628 100%);
+            z-index: -1;
+        }
+
+        /* Slider de imágenes */
+        .image-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            object-fit: cover;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 22, 40, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sección de servicios tipo McDonald's */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* Opiniones estilo tarjeta */
+        .review-card {
+            background: linear-gradient(135deg, rgba(26, 42, 74, 0.8) 0%, rgba(15, 31, 58, 0.9) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        /* Mapa container */
+        .map-container {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Floating elements */
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a1628;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60a5fa;
+        }
+
+        /* Precio tag estilo McDonald's */
+        .price-tag {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        /* App promo section */
+        .app-promo {
+            background: linear-gradient(135deg, #1a2a4a 0%, #0f1f3a 100%);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-promo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(180deg, #0a1628 0%, #050d1a 100%);
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a2a4a 0%, #0f1f3a 100%);
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 80vh;
+            }
+            .image-slider {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo de estrellas/puntos brillantes -->
+    <div class="stars-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/30">
+                    <i class="fas fa-cut text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-tight text-white">LOFT <span class="text-blue-400">CONCEPT</span></h1>
+                    <p class="text-xs text-blue-300 tracking-widest uppercase">Salon</p>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="text-white hover:text-blue-400 transition font-medium">Inicio</a>
+                <a href="#servicios" class="text-white hover:text-blue-400 transition font-medium">Servicios</a>
+                <a href="#opiniones" class="text-white hover:text-blue-400 transition font-medium">Opiniones</a>
+                <a href="#ubicacion" class="text-white hover:text-blue-400 transition font-medium">Ubicación</a>
+                <button onclick="openModal()" class="mcd-btn text-sm py-3 px-6">
+                    <i class="fas fa-calendar-check"></i>
+                    Reservar Cita
+                </button>
+            </div>
+
+            <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-blue-800/30 pt-4">
+            <div class="flex flex-col gap-4 px-4">
+                <a href="#inicio" class="text-white hover:text-blue-400 transition">Inicio</a>
+                <a href="#servicios" class="text-white hover:text-blue-400 transition">Servicios</a>
+                <a href="#opiniones" class="text-white hover:text-blue-400 transition">Opiniones</a>
+                <a href="#ubicacion" class="text-white hover:text-blue-400 transition">Ubicación</a>
+                <button onclick="openModal()" class="mcd-btn text-center justify-center">
+                    <i class="fas fa-calendar-check"></i>
+                    Reservar Cita
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section pt-20">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div data-aos="fade-right">
+                <div class="inline-block bg-blue-500/20 border border-blue-400/30 rounded-full px-4 py-2 mb-6">
+                    <span class="text-blue-300 text-sm font-semibold">✨ Barranco, Lima - Perú</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+                    Tu <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">mejor versión</span><br>
+                    comienza aquí
+                </h1>
+                <p class="text-xl text-blue-200 mb-8 leading-relaxed">
+                    El salón de belleza más exclusivo de Barranco. Cortes de vanguardia, coloración profesional y tratamientos capilares de lujo.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="openModal()" class="mcd-btn">
+                        <i class="fas fa-calendar-check"></i>
+                        Reserva tu Cita
+                    </button>
+                    <a href="#servicios" class="mcd-btn mcd-btn-secondary">
+                        Ver Servicios
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-6">
+                    <div class="flex -space-x-3">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-2 border-blue-900 object-cover" alt="Cliente">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-2 border-blue-900 object-cover" alt="Cliente">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-12 h-12 rounded-full border-2 border-blue-900 object-cover" alt="Cliente">
+                    </div>
+                    <div>
+                        <div class="flex text-yellow-400 text-sm mb-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-blue-300 text-sm">+500 clientes satisfechos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative" data-aos="fade-left">
+                <div class="image-slider shadow-2xl shadow-blue-900/50">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=600&fit=crop" class="slide active" alt="Salón de belleza">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&h=600&fit=crop" class="slide" alt="Corte de cabello">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&h=600&fit=crop" class="slide" alt="Coloración">
+                    <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=800&h=600&fit=crop" class="slide" alt="Tratamiento capilar">
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl p-6 shadow-xl float-element">
+                    <p class="text-3xl font-black">4.9</p>
+                    <div class="flex text-yellow-300 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-blue-200 text-xs mt-1">Excelente reputación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section - Estilo McDonald's -->
+    <section id="servicios" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Nuestros <span class="text-blue-400">Servicios</span></h2>
+                <p class="text-blue-300 text-lg max-w-2xl mx-auto">Descubre todo lo que tenemos para ti. Calidad profesional y atención personalizada.</p>
+            </div>
+
+            <div class="service-grid">
+                <!-- Corte y Estilo -->
+                <div class="mcd-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1599351431202-6e0c7d8c3f2e?w=600&h=400&fit=crop" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" alt="Corte de cabello">
+                        <div class="absolute top-4 right-4 price-tag">Desde S/ 35</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-cut text-blue-400 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold">Corte & Estilo</h3>
+                        </div>
+                        <p class="text-blue-300 mb-6">Cortes modernos, clásicos y de vanguardia. Fade, taper, undercut y más. Asesoría personalizada según tu tipo de rostro.</p>
+                        <button onclick="openModal()" class="mcd-btn w-full justify-center text-sm py-3">
+                            Reservar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coloración -->
+                <div class="mcd-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=400&fit=crop" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" alt="Coloración">
+                        <div class="absolute top-4 right-4 price-tag">Desde S/ 80</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-palette text-purple-400 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold">Coloración</h3>
+                        </div>
+                        <p class="text-blue-300 mb-6">Tintes, mechas, balayage, highlights y coloraciones fantasía. Productos de alta calidad que cuidan tu cabello.</p>
+                        <button onclick="openModal()" class="mcd-btn w-full justify-center text-sm py-3">
+                            Reservar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tratamientos -->
+                <div class="mcd-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&h=400&fit=crop" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" alt="Tratamientos">
+                        <div class="absolute top-4 right-4 price-tag">Desde S/ 60</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-spa text-green-400 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold">Tratamientos</h3>
+                        </div>
+                        <p class="text-blue-300 mb-6">Keratina, botox capilar, hidratación profunda y reconstrucción. Devuelve la vida y brillo a tu cabello.</p>
+                        <button onclick="openModal()" class="mcd-btn w-full justify-center text-sm py-3">
+                            Reservar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Peinados & Eventos -->
+                <div class="mcd-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=600&h=400&fit=crop" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" alt="Peinados">
+                        <div class="absolute top-4 right-4 price-tag">Desde S/ 50</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-pink-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-crown text-pink-400 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold">Peinados & Eventos</h3>
+                        </div>
+                        <p class="text-blue-300 mb-6">Peinados para bodas, fiestas y eventos especiales. Recogidos, trenzas, ondas y looks red carpet.</p>
+                        <button onclick="openModal()" class="mcd-btn w-full justify-center text-sm py-3">
+                            Reservar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Promo Section - Estilo McDonald's -->
+    <section class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="app-promo p-12 md:p-16" data-aos="zoom-in">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-block bg-blue-500/20 border border-blue-400/30 rounded-full px-4 py-2 mb-6">
+                            <span class="text-blue-300 text-sm font-semibold">📱 NUEVO</span>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-black mb-6">
+                            Descarga nuestra <span class="text-blue-400">App</span>
+                        </h2>
+                        <p class="text-blue-200 text-lg mb-8">
+                            Reserva tu cita, acumula puntos y obtén descuentos exclusivos. ¡Tu belleza al alcance de un toque!
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="bg-white text-blue-900 px-6 py-3 rounded-xl font-bold flex items-center gap-3 hover:bg-blue-50 transition">
+                                <i class="fab fa-apple text-2xl"></i>
+                                <div class="text-left">
+                                    <div class="text-xs">Descargar en</div>
+                                    <div class="text-sm">App Store</div>
+                                </div>
+                            </button>
+                            <button class="bg-white text-blue-900 px-6 py-3 rounded-xl font-bold flex items-center gap-3 hover:bg-blue-50 transition">
+                                <i class="fab fa-google-play text-2xl"></i>
+                                <div class="text-left">
+                                    <div class="text-xs">Descargar en</div>
+                                    <div class="text-sm">Google Play</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=600&fit=crop" class="rounded-3xl shadow-2xl shadow-blue-900/50 float-element max-h-96 object-cover" alt="App móvil">
+                        <div class="absolute -bottom-4 -left-4 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl p-4 shadow-xl">
+                            <p class="text-blue-900 font-black text-2xl">20%</p>
+                            <p class="text-blue-900 text-xs font-bold">DESCUENTO</p>
+                            <p class="text-blue-800 text-xs">en tu primera cita</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opiniones Section -->
+    <section id="opiniones" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Lo que dicen <span class="text-blue-400">nuestros clientes</span></h2>
+                <p class="text-blue-300 text-lg">Experiencias reales de quienes nos visitan</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Opinión 1 -->
+                <div class="review-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-14 h-14 rounded-full object-cover" alt="María G.">
+                        <div>
+                            <h4 class="font-bold text-lg">María G.</h4>
+                            <div class="stars text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-blue-200 italic">"El mejor salón de Lima. El personal fue súper amable y paciente con mi español limitado. Mi corte quedó exactamente como quería. ¡100% recomendado!"</p>
+                    <div class="mt-4 text-blue-400 text-sm">
+                        <i class="fas fa-check-circle"></i> Cliente verificado
+                    </div>
+                </div>
+
+                <!-- Opinión 2 -->
+                <div class="review-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-14 h-14 rounded-full object-cover" alt="Carlos R.">
+                        <div>
+                            <h4 class="font-bold text-lg">Carlos R.</h4>
+                            <div class="stars text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-blue-200 italic">"Excelente atención y asesoría. Fui con una idea pero me sugirieron cambios según mis características. El resultado fue increíble. Volveré siempre."</p>
+                    <div class="mt-4 text-blue-400 text-sm">
+                        <i class="fas fa-check-circle"></i> Cliente verificado
+                    </div>
+                </div>
+
+                <!-- Opinión 3 -->
+                <div class="review-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-14 h-14 rounded-full object-cover" alt="Ana L.">
+                        <div>
+                            <h4 class="font-bold text-lg">Ana L.</h4>
+                            <div class="stars text-sm">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-blue-200 italic">"El ambiente es divino, muy moderno y acogedor. Me hicieron un balayage espectacular y mi cabello quedó súper saludable. Precios justos para la calidad."</p>
+                    <div class="mt-4 text-blue-400 text-sm">
+                        <i class="fas fa-check-circle"></i> Cliente verificado
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación Section -->
+    <section id="ubicacion" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Encuéntranos en <span class="text-blue-400">Barranco</span></h2>
+                <p class="text-blue-300 text-lg">Av. San Martín 540, Lima 15063, Perú</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div data-aos="fade-right">
+                    <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 rounded-3xl p-8 border border-blue-700/30">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-blue-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-1">Dirección</h3>
+                                <p class="text-blue-300">Av. San Martín 540, Barranco<br>Lima 15063, Perú</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-blue-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-1">Horario</h3>
+                                <p class="text-blue-300">
+                                    Lunes a Sábado: 8:00 AM - 8:00 PM<br>
+                                    Domingo: Cerrado
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-blue-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-1">Teléfono</h3>
+                                <p class="text-blue-300">(01) 248-7911</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-facebook text-blue-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-1">Redes Sociales</h3>
+                                <a href="https://facebook.com/LOFT-Concept-Salon-628297163920234" target="_blank" class="text-blue-400 hover:text-blue-300 transition">
+                                    Facebook: LOFT Concept Salon
+                                </a>
+                            </div>
+                        </div>
+
+                        <a href="https://www.google.com/maps/search/?api=1&query=Loft+Concept+Salon+Av+San+Martin+540+Lima" target="_blank" class="mcd-btn w-full justify-center mt-8">
+                            <i class="fas fa-location-arrow"></i>
+                            Cómo Llegar
+                        </a>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left">
+                    <div class="map-container h-96">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.0!2d-77.021!3d-12.143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDA4JzM0LjgiUyA3N8KwMDEnMTUuNiJX!5e0!3m2!1ses!2spe!4v1" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Ubicación Loft Concept Salon">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-20 relative z-10">
+        <div class="max-w-4xl mx-auto px-6 text-center" data-aos="zoom-in">
+            <h2 class="text-4xl md:text-6xl font-black mb-6">
+                ¿Listo para tu <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">cambio de look</span>?
+            </h2>
+            <p class="text-xl text-blue-300 mb-8">Reserva ahora y obtén un 10% de descuento en tu primera visita</p>
+            <button onclick="openModal()" class="mcd-btn text-xl px-12 py-5">
+                <i class="fas fa-calendar-check"></i>
+                Reservar Cita Ahora
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center">
+                            <i class="fas fa-cut text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black">LOFT <span class="text-blue-400">CONCEPT</span></h3>
+                        </div>
+                    </div>
+                    <p class="text-blue-400 text-sm">Transformando tu estilo desde 2015. Barranco, Lima - Perú.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Servicios</h4>
+                    <ul class="space-y-2 text-blue-300">
+                        <li><a href="#servicios" class="hover:text-white transition">Corte & Estilo</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Coloración</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Tratamientos</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Peinados</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Legal</h4>
+                    <ul class="space-y-2 text-blue-300">
+                        <li><a href="#" class="hover:text-white transition">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-white transition">Términos de Servicio</a></li>
+                        <li><a href="#" class="hover:text-white transition">Política de Cancelación</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Síguenos</h4>
+                    <div class="flex gap-4">
+                        <a href="https://facebook.com/LOFT-Concept-Salon-628297163920234" target="_blank" class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fab fa-facebook-f text-blue-400 hover:text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fab fa-instagram text-blue-400 hover:text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fab fa-tiktok text-blue-400 hover:text-white"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-blue-800/30 pt-8 text-center">
+                <p class="text-blue-500 text-sm">© 2026 Loft Concept Salon. Todos los derechos reservados. Lima, Perú.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Reserva -->
+    <div id="reservaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 class="text-3xl font-black mb-2 text-center">Reserva tu <span class="text-blue-400">Cita</span></h2>
+            <p class="text-blue-300 text-center mb-8">Completa el formulario y te contactaremos</p>
+            
+            <form onsubmit="handleSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-blue-300 mb-2">Nombre completo</label>
+                    <input type="text" required class="w-full bg-blue-900/30 border border-blue-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-400 transition" placeholder="Tu nombre">
+                </div>
+                <div>
+                    <label class="block text-blue-300 mb-2">Teléfono</label>
+                    <input type="tel" required class="w-full bg-blue-900/30 border border-blue-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-400 transition" placeholder="+51 999 999 999">
+                </div>
+                <div>
+                    <label class="block text-blue-300 mb-2">Servicio</label>
+                    <select required class="w-full bg-blue-900/30 border border-blue-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-400 transition">
+                        <option value="">Selecciona un servicio</option>
+                        <option value="corte">Corte & Estilo</option>
+                        <option value="color">Coloración</option>
+                        <option value="tratamiento">Tratamientos</option>
+                        <option value="peinado">Peinados & Eventos</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-blue-300 mb-2">Fecha preferida</label>
+                    <input type="date" required class="w-full bg-blue-900/30 border border-blue-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-400 transition">
+                </div>
+                <div>
+                    <label class="block text-blue-300 mb-2">Mensaje (opcional)</label>
+                    <textarea rows="3" class="w-full bg-blue-900/30 border border-blue-700/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-400 transition" placeholder="¿Algo especial que debamos saber?"></textarea>
+                </div>
+                <button type="submit" class="mcd-btn w-full justify-center">
+                    <i class="fas fa-paper-plane"></i>
+                    Enviar Reserva
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Slider de imágenes automático
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        setInterval(nextSlide, 4000);
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Modal functions
+        function openModal() {
+            document.getElementById('reservaModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('reservaModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('reservaModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Form submit handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu reserva! Te contactaremos pronto para confirmar tu cita en Loft Concept Salon.');
+            closeModal();
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Crear sparkles aleatorios
+        function createSparkles() {
+            const container = document.body;
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(sparkle);
+            }
+        }
+        createSparkles();
+    </script>
+</body>
+</html>
